@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102a56">
+<title>अभि Print | Self-Service Printing</title>
+<style>
+:root{--navy:#102a56;--blue:#1769e0;--bg:#f3f6fb;--ink:#17243a;--muted:#64748b;--line:#dce4ef;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#102a56,#1b4d91);color:white;padding:22px 16px 26px}
+.wrap{max-width:760px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.logo{font-size:34px;background:#fff;color:var(--navy);border-radius:14px;padding:8px 10px}
+h1{font-size:25px;margin:0}header p{margin:7px 0 0;color:#dbeafe;font-size:14px}
+main{max-width:760px;margin:18px auto;padding:0 14px 35px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 4px 16px #18365b0b}
+h2{font-size:18px;margin:0 0 13px}.sub{color:var(--muted);font-size:13px;margin:-5px 0 13px}
+.upload{border:2px dashed #91acd2;border-radius:14px;padding:23px 12px;text-align:center;background:#f8fbff}
+.upload strong{display:block;margin:7px 0}.upload input{max-width:100%;font-size:14px}
+.files{font-size:13px;color:#334155;margin-top:10px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-weight:650;font-size:14px;margin-bottom:6px}
+select,input[type=number],input[type=url]{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:white;font:inherit;color:var(--ink)}
+.field{margin-bottom:12px}.price{display:flex;justify-content:space-between;align-items:center;background:#eef5ff;border-radius:13px;padding:14px}
+.price strong{font-size:25px;color:var(--navy)}
+button{border:0;border-radius:11px;padding:13px 16px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--blue);color:white;width:100%;margin-top:14px}.secondary{background:#eaf1fb;color:var(--navy);width:100%}
+.note{font-size:12px;color:var(--muted);line-height:1.55;margin-top:12px}
+.status{font-size:13px;padding:11px;border-radius:10px;background:#fff7e6;color:#855600;margin-top:12px;line-height:1.5}
+.kiosk{text-align:center}.kiosk #qrcode{display:inline-block;background:white;padding:12px;border:1px solid var(--line);border-radius:12px;min-height:40px}
+.kiosk #qrcode img,.kiosk #qrcode canvas{max-width:100%;height:auto!important}
+.kiosk input{margin:8px 0}.hidden{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.card{padding:15px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><div class="logo">🖨️</div><div><h1>अभि Print</h1><div>Self-Service Xerox & Printing</div></div></div>
+  <p>ডকুমেন্ট আপলোড করুন • প্রিন্টের ধরন বেছে নিন • অর্ডার তৈরি করুন</p>
+</div></header>
+<main>
+<section id="customer">
+  <div class="card">
+    <h2>১. ডকুমেন্ট আপলোড করুন</h2>
+    <p class="sub">PDF, ছবি বা সমর্থিত ডকুমেন্ট বেছে নিন।</p>
+    <div class="upload">
+      <div style="font-size:32px">📄</div>
+      <strong>আপনার ফাইল নির্বাচন করুন</strong>
+      <input id="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+      <div class="files" id="fileList">এখনও কোনও ফাইল বাছা হয়নি।</div>
+    </div>
+    <p class="note">এই প্রাথমিক সংস্করণে ফাইল শুধু আপনার ব্রাউজারে নির্বাচন করা হয়; সার্ভারে আপলোড হয় না।</p>
+  </div>
+  <div class="card">
+    <h2>২. প্রিন্টের সেটিংস</h2>
+    <div class="grid">
+      <div class="field"><label for="color">প্রিন্টের রং</label><select id="color"><option value="bw">Black & White</option><option value="color">Colour</option></select></div>
+      <div class="field"><label for="side">প্রিন্টের দিক</label><select id="side"><option value="single">Single Side</option><option value="double">Double Side</option></select></div>
+      <div class="field"><label for="copies">কপি সংখ্যা</label><input id="copies" type="number" min="1" max="100" value="1"></div>
+      <div class="field"><label for="pages">প্রতি কপিতে পৃষ্ঠা</label><input id="pages" type="number" min="1" max="500" value="1"><div class="note">PDF-এর পৃষ্ঠা সংখ্যা নিজে দেখে লিখুন।</div></div>
+    </div>
+    <div class="price"><div><b>আনুমানিক মোট</b><div class="note">ডেমো মূল্য; দোকানের আসল দাম নয়</div></div><strong id="total">₹2</strong></div>
+    <button class="primary" id="orderBtn">অর্ডারের সারাংশ দেখুন</button>
+    <div id="orderResult" class="status hidden"></div>
+  </div>
+</section>
+
+<section class="card kiosk">
+  <h2>দোকানের LCD স্ক্রিনের QR Code</h2>
+  <p class="sub">ওয়েবসাইট Live হওয়ার পরে নিচে তার সম্পূর্ণ URL বসান।</p>
+  <input id="siteUrl" type="url" placeholder="https://yourname.github.io/abhi-print/">
+  <button class="secondary" id="makeQR">QR Code তৈরি করুন</button>
+  <div style="margin:16px 0" id="qrcode">এখানে QR Code দেখা যাবে</div>
+  <p class="note">QR Code স্ক্যান করলে এই ওয়েবসাইটের লিংক খুলবে। Live URL না বসালে আসল কাস্টমার QR তৈরি হবে না।</p>
+</section>
+
+<div class="card">
+  <h2>গুরুত্বপূর্ণ তথ্য</h2>
+  <div class="status">এটি অভি Print-এর প্রাথমিক Frontend Demo। এখনই কোনও আসল পেমেন্ট নেওয়া, ফাইল সার্ভারে পাঠানো বা প্রিন্টার চালানো হয় না।</div>
+  <p class="note">আসল ব্যবসা চালুর আগে নিরাপদ Backend, ব্যক্তিগত Admin Login, ফাইল স্টোরেজ, পেমেন্ট গেটওয়ে যাচাই এবং Kiosk Printer Controller যুক্ত করতে হবে। কাস্টমারের ফাইল নিরাপদে রাখতে হবে এবং কাজ শেষে মুছে ফেলার নীতি রাখতে হবে।</p>
+</div>
+</main>
+<footer>अभि Print • Demo Website</footer>
+<script>
+const $=id=>document.getElementById(id);
+const rates={bw:{single:2,double:3},color:{single:10,double:15}};
+function calculate(){
+ const pages=Math.max(1,Math.min(500,Number($('pages').value)||1));
+ const copies=Math.max(1,Math.min(100,Number($('copies').value)||1));
+ const rate=rates[$('color').value][$('side').value];
+ $('total').textContent='₹'+(pages*copies*rate);
+}
+['color','side','copies','pages'].forEach(id=>$(id).addEventListener('input',calculate));
+$('files').addEventListener('change',()=>{
+ const list=[...$('files').files];
+ $('fileList').textContent=list.length?list.map(f=>f.name+' ('+(f.size/1024/1024).toFixed(2)+' MB)').join(' • '):'এখনও কোনও ফাইল বাছা হয়নি।';
+});
+$('orderBtn').addEventListener('click',()=>{
+ const files=[...$('files').files];
+ if(!files.length){$('orderResult').classList.remove('hidden');$('orderResult').textContent='আগে অন্তত একটি ডকুমেন্ট নির্বাচন করুন।';return;}
+ const pages=Math.max(1,Number($('pages').value)||1),copies=Math.max(1,Number($('copies').value)||1);
+ $('orderResult').classList.remove('hidden');
+ $('orderResult').textContent='ডেমো অর্ডার সারাংশ: '+files.length+'টি ফাইল, '+pages+' পৃষ্ঠা/কপি, '+copies+' কপি, '+$('color').selectedOptions[0].text+', '+$('side').selectedOptions[0].text+'. আনুমানিক মূল্য '+$('total').textContent+'. এটি আসল অর্ডার বা পেমেন্ট নয়।';
+});
+$('makeQR').addEventListener('click',()=>{
+ const url=$('siteUrl').value.trim(), box=$('qrcode');
+ box.innerHTML='';
+ if(!/^https:\/\/.+/i.test(url)){box.textContent='সঠিক https:// ওয়েবসাইটের লিংক দিন।';return;}
+ if(!window.QRCode){box.textContent='QR লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';return;}
+ new QRCode(box,{text:url,width:220,height:220,colorDark:'#102a56',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
+});
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</body>
+</html>
