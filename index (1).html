@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>अभि Print | Online Xerox</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root{--bg:#f3f5f9;--card:#fff;--ink:#172033;--muted:#657089;--line:#e3e8f0;--accent:#4f46e5;--accent2:#3730a3;--good:#087443;--warn:#9a5b00}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Bengali",sans-serif}
+    .wrap{max-width:760px;margin:0 auto;padding:22px 15px 42px}
+    header{text-align:center;padding:20px 12px 24px}
+    .logo{display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:18px;background:var(--accent);color:#fff;font-size:25px;font-weight:800;box-shadow:0 8px 20px #4f46e533}
+    h1{margin:12px 0 5px;font-size:29px;letter-spacing:.2px}
+    header p{margin:0;color:var(--muted);font-size:14px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:19px;margin:0 0 15px;box-shadow:0 5px 18px #18233a08}
+    h2{font-size:17px;margin:0 0 14px}
+    .upload{border:2px dashed #c7cbea;border-radius:14px;padding:22px 14px;text-align:center;background:#fafaff}
+    .upload strong{display:block;margin-bottom:7px}
+    .upload small{color:var(--muted);line-height:1.5}
+    input[type=file]{display:block;width:100%;margin-top:14px;font-size:14px}
+    .file-status{margin-top:12px;padding:11px;border-radius:10px;background:#f1f5f9;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+    .file-status.ok{background:#ecfdf3;color:var(--good)}
+    .file-status.error{background:#fff1f2;color:#b42318}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    .field label{display:block;font-size:13px;color:var(--muted);margin:0 0 7px}
+    select,input[type=number]{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font-size:15px}
+    input[readonly]{background:#f8fafc;font-weight:700}
+    .radio-row{display:flex;gap:10px}
+    .radio-option{flex:1;position:relative}
+    .radio-option input{position:absolute;opacity:0}
+    .radio-option span{display:block;text-align:center;padding:12px 8px;border:1px solid var(--line);border-radius:11px;font-size:14px;cursor:pointer}
+    .radio-option input:checked+span{border-color:var(--accent);background:#eef2ff;color:var(--accent2);font-weight:700}
+    .hint{font-size:12px;color:var(--muted);line-height:1.5;margin:9px 0 0}
+    .summary{background:#111827;color:white;border-radius:17px;padding:18px}
+    .summary h2{color:white}
+    .sumrow{display:flex;justify-content:space-between;gap:12px;padding:8px 0;color:#d5dbea;font-size:14px;border-bottom:1px solid #ffffff1c}
+    .sumrow strong{color:white;text-align:right}
+    .total{display:flex;justify-content:space-between;align-items:center;padding-top:15px;font-size:16px}
+    .total strong{font-size:29px;color:#a5f3c5}
+    .qr-area{text-align:center}
+    #qrcode{display:inline-block;padding:10px;background:white;border-radius:12px;min-height:20px}
+    .qr-area p{font-size:12px;color:var(--muted);line-height:1.5}
+    .notice{font-size:12px;color:var(--warn);background:#fff8e8;padding:12px;border-radius:11px;line-height:1.55;margin-top:14px}
+    footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
+    button{width:100%;padding:13px;border:0;border-radius:11px;background:var(--accent);color:white;font-size:15px;font-weight:700;margin-top:13px}
+    button:disabled{opacity:.5}
+    @media(max-width:520px){.grid{grid-template-columns:1fr}.wrap{padding:12px 12px 30px}header{padding-top:15px}.card{padding:16px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="logo">अ</div>
+      <h1>अभि Print</h1>
+      <p>সহজে PDF আপলোড করুন, প্রিন্টের হিসাব দেখুন</p>
+    </header>
+
+    <section class="card">
+      <h2>১. PDF আপলোড করুন</h2>
+      <div class="upload">
+        <strong>আপনার PDF ফাইল নির্বাচন করুন</strong>
+        <small>শুধুমাত্র PDF ফাইল সমর্থিত। পৃষ্ঠার সংখ্যা স্বয়ংক্রিয়ভাবে গণনা হবে।</small>
+        <input id="pdfFile" type="file" accept="application/pdf,.pdf">
+      </div>
+      <div id="fileStatus" class="file-status">এখনও কোনো PDF নির্বাচন করা হয়নি।</div>
+    </section>
+
+    <section class="card">
+      <h2>২. প্রিন্টের ধরন বেছে নিন</h2>
+      <div class="field" style="margin-bottom:15px">
+        <label>রঙ</label>
+        <div class="radio-row">
+          <label class="radio-option"><input type="radio" name="color" value="bw" checked><span>Black &amp; White</span></label>
+          <label class="radio-option"><input type="radio" name="color" value="color"><span>Colour</span></label>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:15px">
+        <label>প্রিন্টের দিক</label>
+        <div class="radio-row">
+          <label class="radio-option"><input type="radio" name="side" value="single" checked><span>Single Side</span></label>
+          <label class="radio-option"><input type="radio" name="side" value="double"><span>Double Side</span></label>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="field">
+          <label for="pages">PDF-এর মোট পৃষ্ঠা (অটো)</label>
+          <input id="pages" type="number" value="0" readonly>
+        </div>
+        <div class="field">
+          <label for="copies">কত কপি চান?</label>
+          <input id="copies" type="number" min="1" max="100" value="1">
+        </div>
+      </div>
+      <p class="hint">পৃষ্ঠা সংখ্যা PDF থেকে নিজে গণনা হবে। গ্রাহক নিজে পৃষ্ঠা সংখ্যা বদলাতে পারবেন না।</p>
+    </section>
+
+    <section class="card">
+      <h2>৩. অর্ডারের হিসাব</h2>
+      <div class="summary">
+        <h2>Order Summary</h2>
+        <div class="sumrow"><span>PDF পৃষ্ঠা</span><strong id="sPages">০</strong></div>
+        <div class="sumrow"><span>কপি</span><strong id="sCopies">১</strong></div>
+        <div class="sumrow"><span>মোট প্রিন্টেড পৃষ্ঠা</span><strong id="sPrinted">০</strong></div>
+        <div class="sumrow"><span>আনুমানিক কাগজের শিট</span><strong id="sSheets">০</strong></div>
+        <div class="sumrow"><span>প্রিন্টের ধরন</span><strong id="sMode">B&amp;W · Single Side</strong></div>
+        <div class="total"><span>মোট মূল্য</span><strong id="total">₹০</strong></div>
+      </div>
+      <p class="hint">ডেমো রেট: B&amp;W ₹২ / printed page, Colour ₹১০ / printed page। Double Side-এ দুই পিঠে প্রিন্ট হলেও দাম printed page অনুযায়ী। ব্যবসা চালুর আগে নিজের আসল রেট বসাতে হবে।</p>
+    </section>
+
+    <section class="card qr-area">
+      <h2>ওয়েবসাইটের QR Code</h2>
+      <div id="qrcode"></div>
+      <p>এই QR কোড স্ক্যান করলে গ্রাহক এই ওয়েবসাইট খুলতে পারবেন।</p>
+    </section>
+
+    <div class="notice">
+      <strong>গুরুত্বপূর্ণ:</strong> এটি এখন একটি ডেমো ওয়েবসাইট। PDF শুধু এই ব্রাউজারেই পৃষ্ঠা গণনার জন্য পড়া হয়; সার্ভারে আপলোড, অনলাইন পেমেন্ট, অর্ডার সংরক্ষণ বা প্রিন্টার চালু হয় না। আসল ব্যবসার জন্য নিরাপদ সার্ভার ও পেমেন্ট যাচাইয়ের ব্যবস্থা লাগবে। ব্যক্তিগত বা গুরুত্বপূর্ণ নথি পরীক্ষার জন্য আপলোড করবেন না।
+    </div>
+    <footer>अभि Print · Demo website</footer>
+  </main>
+
+<script>
+  if (window.pdfjsLib) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  }
+
+  const fileInput = document.getElementById("pdfFile");
+  const fileStatus = document.getElementById("fileStatus");
+  const pagesInput = document.getElementById("pages");
+  const copiesInput = document.getElementById("copies");
+  let pageCount = 0;
+
+  const bn = n => Number(n).toLocaleString("bn-IN");
+  function updateSummary() {
+    const copies = Math.max(1, Math.min(100, parseInt(copiesInput.value, 10) || 1));
+    copiesInput.value = copies;
+    const printed = pageCount * copies;
+    const side = document.querySelector('input[name="side"]:checked').value;
+    const color = document.querySelector('input[name="color"]:checked').value;
+    const sheets = side === "double" ? Math.ceil(pageCount / 2) * copies : printed;
+    const rate = color === "color" ? 10 : 2;
+    const total = printed * rate;
+    document.getElementById("sPages").textContent = bn(pageCount);
+    document.getElementById("sCopies").textContent = bn(copies);
+    document.getElementById("sPrinted").textContent = bn(printed);
+    document.getElementById("sSheets").textContent = bn(sheets);
+    document.getElementById("sMode").textContent =
+      (color === "color" ? "Colour" : "B&W") + " · " + (side === "double" ? "Double Side" : "Single Side");
+    document.getElementById("total").textContent = "₹" + bn(total);
+  }
+
+  fileInput.addEventListener("change", async () => {
+    const file = fileInput.files && fileInput.files[0];
+    pageCount = 0;
+    pagesInput.value = 0;
+    updateSummary();
+    if (!file) {
+      fileStatus.className = "file-status";
+      fileStatus.textContent = "এখনও কোনো PDF নির্বাচন করা হয়নি।";
+      return;
+    }
+    if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+      fileStatus.className = "file-status error";
+      fileStatus.textContent = "অনুগ্রহ করে একটি PDF ফাইল নির্বাচন করুন।";
+      fileInput.value = "";
+      return;
+    }
+    fileStatus.className = "file-status";
+    fileStatus.textContent = "PDF-এর পৃষ্ঠা গণনা হচ্ছে…";
+    try {
+      const data = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data }).promise;
+      pageCount = pdf.numPages;
+      pagesInput.value = pageCount;
+      fileStatus.className = "file-status ok";
+      fileStatus.textContent = "ফাইল: " + file.name + " · মোট " + bn(pageCount) + " পৃষ্ঠা পাওয়া গেছে।";
+      updateSummary();
+      await pdf.destroy();
+    } catch (err) {
+      pageCount = 0;
+      pagesInput.value = 0;
+      fileStatus.className = "file-status error";
+      fileStatus.textContent = "PDF পড়া যায়নি। ফাইলটি ঠিক আছে কি না দেখে আবার নির্বাচন করুন।";
+      updateSummary();
+    }
+  });
+
+  document.querySelectorAll('input[name="color"], input[name="side"]').forEach(el =>
+    el.addEventListener("change", updateSummary)
+  );
+  copiesInput.addEventListener("input", updateSummary);
+
+  const siteUrl = window.location.href;
+  const qr = document.getElementById("qrcode");
+  if (window.QRCode) {
+    new QRCode(qr, { text: siteUrl, width: 160, height: 160, correctLevel: QRCode.CorrectLevel.M });
+  } else {
+    qr.textContent = "QR তৈরি করা যায়নি";
+  }
+  updateSummary();
+</script>
+</body>
+</html>
